@@ -280,7 +280,7 @@ describe('résumé page', () => {
 
   it('shows each project with its period, role, highlights and stack', () => {
     const projects = resumeProjects(profile);
-    expect(projects.map((p) => p.id)).toEqual(['veldrune']);
+    expect(projects.map((p) => p.id)).toEqual(['veldrune', 'hashout']);
     const entry = sheet?.querySelector('.resume__entry');
     const veldrune = projects[0];
     expect(entry?.querySelector('.resume__period')?.textContent).toBe(veldrune?.period);
@@ -346,7 +346,7 @@ describe('case-study page', () => {
   const head = parse(renderCaseStudyHead(profile, project).value);
 
   it('is listed, and the home page links to it', () => {
-    expect(caseStudyProjects(profile).map((p) => p.id)).toEqual(['veldrune']);
+    expect(caseStudyProjects(profile).map((p) => p.id)).toEqual(['veldrune', 'hashout']);
     const home = parse(renderBody(profile, prod).value);
     expect(home.querySelector('#project-veldrune a[href="/work/veldrune/"]')).not.toBeNull();
   });

@@ -301,6 +301,84 @@ export const profile: Profile = {
           'lints, tests, audits, and builds on every push, plus a browser check of every page at ' +
           'phone, tablet, and desktop widths with an axe-core accessibility scan.',
       },
+      {
+        id: 'hashout',
+        title: 'HashOut',
+        summary:
+          'A free, installable web app where any group can make decisions together, play trivia ' +
+          'and games, and host event nights with a live scoreboard.',
+        role: 'Solo build — design, development, and maintenance',
+        stack: [
+          'React 19',
+          'TypeScript',
+          'Vite',
+          'Tailwind CSS v4',
+          'Framer Motion',
+          'React Router',
+          'Zustand',
+          'Zod',
+          'Supabase',
+          'PostgreSQL',
+          'Hono',
+          'Vercel',
+          'Vitest',
+          'Playwright',
+        ],
+        // Live at www.hashout.dev, with work still in progress (HashOut README, December 2026).
+        status: 'shipped',
+        link: { href: 'https://www.hashout.dev', label: 'Visit HashOut' },
+        // Cropped from the HashOut social-share image in the HashOut repo's images/ folder.
+        image: {
+          src: '/work/hashout-1200.webp',
+          srcset: {
+            600: '/work/hashout-600.webp',
+            900: '/work/hashout-900.webp',
+            1200: '/work/hashout-1200.webp',
+          },
+          alt: 'HashOut’s green wyvern mascot holds a white card marked with an X and a lime card marked with a check mark, beside the HashOut wordmark and the tagline “Good games. Good company.” on a dark green background.',
+          width: 1200,
+          height: 525,
+        },
+        // Résumé bullets. Each restates a feature the case study below describes.
+        highlights: [
+          'Built HashOut solo, a free, installable web app for group decisions, games, and ' +
+            'event nights, live at www.hashout.dev.',
+          'Built six group decision styles: swipe, veto, bracket, ranked, approval, and spin.',
+          'Built group trivia with answers hidden until reveal, plus event nights with presets, ' +
+            'agendas, teams, a live scoreboard, and recaps.',
+          'Built a free game library with score rooms, an installable PWA with an offline shell, ' +
+            'and an admin dashboard for monitoring usage, errors, and feedback.',
+        ],
+        // Its own page at /work/hashout/.
+        caseStudy: {
+          description:
+            'HashOut is a free, installable web app for group decisions, trivia, games, and ' +
+            'event nights, built solo with React, TypeScript, and Supabase.',
+          figures: [
+            { key: 'decisionStyles', label: 'Decision styles', value: 6 },
+            { key: 'eventPresets', label: 'Event presets', value: 5 },
+            { key: 'playersPerEvent', label: 'Players per event', value: 2000 },
+          ],
+        },
+        problem:
+          'Groups of any size, from two people to a full crowd, often have to agree where to eat ' +
+          'or what to do, then find a game or something to do together. Those conversations split ' +
+          'across chats, polls, and separate game apps, and the tools that exist often assume a ' +
+          'small group or one device.',
+        approach:
+          'HashOut puts group decisions, games, and event nights in one free, installable web app ' +
+          'with an offline shell. A decision runs on one of six styles: swipe, veto, bracket, ' +
+          'ranked, approval, or spin. Group trivia keeps answers hidden until the host reveals ' +
+          'them, and event nights add presets, an agenda, teams, a live scoreboard, and a recap. A ' +
+          'free game library with score rooms and a built-in admin dashboard for monitoring usage, ' +
+          'errors, and feedback round it out. The palette and contrast are tested for WCAG AA, ' +
+          'motion respects reduced-motion, and the interface works by keyboard.',
+        outcome:
+          'Live at www.hashout.dev, with work still in progress. Built solo with React 19, ' +
+          'TypeScript (strict), Vite, Tailwind CSS v4, Framer Motion, React Router, Zustand, Zod, ' +
+          'Supabase (Postgres, Auth, Row Level Security), and a Hono API proxy, deployed on ' +
+          'Vercel, with Vitest and Playwright tests.',
+      },
     ],
   },
 

@@ -154,9 +154,10 @@ describe('content honesty', () => {
     expect(loadProfile(profile).todos).toEqual([]);
     // Not stated until something actually launches.
     expect(profile.credibility.shippedProjects).toBeUndefined();
-    // Veldrune is launched (owner-confirmed); nothing else is marked live.
+    // Veldrune and HashOut are launched (owner-confirmed).
     expect(profile.work.projects.filter((p) => p.status === 'shipped').map((p) => p.id)).toEqual([
       'veldrune',
+      'hashout',
     ]);
   });
 });
