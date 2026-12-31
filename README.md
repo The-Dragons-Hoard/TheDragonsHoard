@@ -91,7 +91,9 @@ are measured, not typed: `scripts/veldrune-figures.ts` reads the Veldrune reposi
 build and records them in `src/content/veldrune-figures.json`, which is committed. It reads a
 working copy at `$VELDRUNE_DIR` or `../veldrune` if there is one, and otherwise clones the public
 GitHub mirror. Counts that only grow are never lowered, so a mirror that lags behind cannot undo
-a newer figure. `src/content/figures.ts` rounds them down for display ("350+").
+a newer figure. `src/content/figures.ts` rounds them down for display ("350+"). On pushes to
+`main` and the weekly schedule, the deploy workflow commits the updated figures and link preview
+back to `main` when they change, so the repository and live site stay in step with GitHub.
 
 The content is validated on every dev start, build and test run. Typos such as a bad email, a
 duplicate project id or a missing image `alt` stop the build with a clear message.
@@ -233,18 +235,20 @@ missing pages.
 
 ### GitHub Pages
 
-The [The-Dragon-s-Hoard/TheDragonsHoard](https://github.com/The-Dragon-s-Hoard/TheDragonsHoard)
+The [The-Dragons-Hoard/TheDragonsHoard](https://github.com/The-Dragons-Hoard/TheDragonsHoard)
 repository publishes to GitHub Pages under the custom domain **https://thedragonshoard.dev**
 (set in **Settings → Pages → Custom domain**). Vite's `base` is taken from the path in
 `site.url` (`src/content/profile.ts`): `/` for the custom domain. Without a custom domain the
-site would live at `https://the-dragon-s-hoard.github.io/TheDragonsHoard/`; set `site.url` to
+site would live at `https://the-dragons-hoard.github.io/TheDragonsHoard/`; set `site.url` to
 that and the base, asset URLs, preview server and tests all follow.
 
 `.github/workflows/deploy.yml` runs on every push to `main`: the formatting check, lint, unit
 tests, the build, the visual check and the end-to-end tests, in that order, against one preview
 server of the finished build. Only if every one passes does it publish `dist` to Pages; a failure
 leaves the live site as it was and keeps the screenshots and traces as a `test-results` artifact
-for a week. It can also be started by hand from the **Actions** tab.
+for a week. It can also be started by hand from the **Actions** tab. A weekly schedule also
+rebuilds the site so the hero code-card refreshes its Veldrune figures from GitHub. A follow-up
+job commits the refreshed figures and link preview back to `main` when they change.
 
 Pull requests to `main` run the same checks but never publish. Dependabot
 (`.github/dependabot.yml`) opens them every Monday: npm minor and patch updates grouped in one,

@@ -14,20 +14,12 @@ npm-debug.log*
 
 # editors
 .vscode/*
-.idea/workspace.xml
-.idea/shelf
-.idea/usage.statistics.xml
-.idea/claudeCodeEditorTabs.xml
 .idea/
+.run
 
 # env
 .env
 .env.*
 
-.run
-
+# tooling
 .e2e
-
-# WebStorm
-.idea/
-.run/

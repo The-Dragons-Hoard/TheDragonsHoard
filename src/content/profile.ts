@@ -16,7 +16,7 @@ export const profile: Profile = {
   site: {
     // Where the site is served (no trailing slash). Any path in it becomes Vite's `base`.
     // GitHub Pages serves this repository at the custom domain set in Settings → Pages; if
-    // that domain is removed, use 'https://the-dragon-s-hoard.github.io/TheDragonsHoard'.
+    // that domain is removed, use 'https://the-dragons-hoard.github.io/TheDragonsHoard'.
     url: 'https://thedragonshoard.dev',
     title: 'Philip R. McDavid-Hodder — Software Engineer',
     description:
@@ -54,7 +54,7 @@ export const profile: Profile = {
     location: 'Springfield, Tennessee',
     email: 'philiprmcdavid@gmail.com',
     links: {
-      github: 'https://github.com/The-Dragon-s-Hoard',
+      github: 'https://github.com/The-Dragons-Hoard',
       linkedin: 'https://www.linkedin.com/in/theunprofessionalprofessional/',
       // The résumé page; its PDF is printed from it at build time (scripts/resume-pdf.ts).
       resume: '/resume/',
@@ -189,9 +189,10 @@ export const profile: Profile = {
           'Made row-level security on every PostgreSQL table the real permission check, with ' +
             `its own SQL test suite, across more than ${moreThan(veldrune.migrations, 10)} ` +
             'database migrations.',
-          `Wrote ${veldrune.edgeFunctions} Deno Edge Functions for calendar sync, push ` +
-            'notifications, recipe import, and price, nutrition, and weather lookups against ' +
-            'Kroger, USDA FoodData Central, and the National Weather Service.',
+          `Wrote ${veldrune.edgeFunctions} Deno Edge Functions, including calendar sync, ` +
+            'push notifications, recipe import, garden checks, health and nutrition lookups, ' +
+            'deals, location lookup, and account deletion, against services such as Google ' +
+            'Calendar, Kroger, USDA FoodData Central, and the National Weather Service.',
           `Backed it with more than ${moreThan(veldrune.tests, 50)} unit tests and CI that ` +
             'type-checks, lints, tests, audits, and builds every push, plus a browser check of ' +
             'every page at phone, tablet, and desktop widths with an axe-core accessibility scan.',
@@ -287,10 +288,11 @@ export const profile: Profile = {
           'own login or managed by someone who has one. Row-level security on every database ' +
           'table is the real permission check, with its own SQL test suite, so shared data stays ' +
           'correct as a household’s setup changes. ' +
-          `Its ${veldrune.edgeFunctions} Edge Functions do the server work: ` +
-          'two-way Google Calendar sync, push notifications, recipe import, and price, nutrition, ' +
-          'and weather lookups against outside services such as Kroger, USDA FoodData Central, ' +
-          'and the National Weather Service.',
+          `Its ${veldrune.edgeFunctions} Edge Functions do the server work, including two-way ` +
+          'Google Calendar sync, push notifications, recipe import, garden checks, health and ' +
+          'nutrition lookups, deals, location lookup, and account deletion, with outside data ' +
+          'from services such as Kroger, USDA FoodData Central, Open Food Facts, and the ' +
+          'National Weather Service.',
         outcome:
           'Live at veldruneapp.com and still in active development, with more than ' +
           `${moreThan(veldrune.commits, 50)} commits since ${monthYear(veldrune.firstCommit)}. ` +
@@ -305,8 +307,8 @@ export const profile: Profile = {
         id: 'hashout',
         title: 'HashOut',
         summary:
-          'A free, installable web app where any group can make decisions together, play trivia ' +
-          'and games, and host event nights with a live scoreboard.',
+          'A free, installable web app where any group can make decisions, play trivia, word ' +
+          'and party games, and host event nights with a live scoreboard.',
         role: 'Solo build — design, development, and maintenance',
         stack: [
           'React 19',
@@ -320,6 +322,7 @@ export const profile: Profile = {
           'Supabase',
           'PostgreSQL',
           'Hono',
+          'MapLibre GL',
           'Vercel',
           'Vitest',
           'Playwright',
@@ -343,11 +346,13 @@ export const profile: Profile = {
         highlights: [
           'Built HashOut solo, a free, installable web app for group decisions, games, and ' +
             'event nights, live at www.hashout.dev.',
-          'Built six group decision styles: swipe, veto, bracket, ranked, approval, and spin.',
-          'Built group trivia with answers hidden until reveal, plus event nights with presets, ' +
-            'agendas, teams, a live scoreboard, and recaps.',
-          'Built a free game library with score rooms, an installable PWA with an offline shell, ' +
-            'and an admin dashboard for monitoring usage, errors, and feedback.',
+          'Built ten play styles across decisions and games: swipe, veto, bracket, ranked, ' +
+            'approval, spin, buzz-in, pass the phone, timed tap, and secret ballot.',
+          'Built group trivia with answers hidden until reveal, word and party games, and event ' +
+            'nights with five presets, agendas, teams, a live scoreboard, and recaps.',
+          'Built a free browser-game library with score rooms, an installable PWA with an ' +
+            'offline shell, five palettes, and an admin dashboard for monitoring usage, errors, ' +
+            'and feedback.',
         ],
         // Its own page at /work/hashout/.
         caseStudy: {
@@ -355,7 +360,7 @@ export const profile: Profile = {
             'HashOut is a free, installable web app for group decisions, trivia, games, and ' +
             'event nights, built solo with React, TypeScript, and Supabase.',
           figures: [
-            { key: 'decisionStyles', label: 'Decision styles', value: 6 },
+            { key: 'playStyles', label: 'Play styles', value: 10 },
             { key: 'eventPresets', label: 'Event presets', value: 5 },
             { key: 'playersPerEvent', label: 'Players per event', value: 2000 },
           ],
@@ -368,16 +373,18 @@ export const profile: Profile = {
         approach:
           'HashOut puts group decisions, games, and event nights in one free, installable web app ' +
           'with an offline shell. A decision runs on one of six styles: swipe, veto, bracket, ' +
-          'ranked, approval, or spin. Group trivia keeps answers hidden until the host reveals ' +
-          'them, and event nights add presets, an agenda, teams, a live scoreboard, and a recap. A ' +
-          'free game library with score rooms and a built-in admin dashboard for monitoring usage, ' +
-          'errors, and feedback round it out. The palette and contrast are tested for WCAG AA, ' +
-          'motion respects reduced-motion, and the interface works by keyboard.',
+          'ranked, approval, or spin. Trivia, word games, party prompts, and picture picks reuse ' +
+          'the style engine with buzz-in, pass the phone, timed tap, and secret ballot. Group ' +
+          'trivia keeps answers hidden until the host reveals them, and event nights add presets, ' +
+          'an agenda, teams, a live scoreboard, and a recap. A free browser-game library with ' +
+          'score rooms and a built-in admin dashboard for monitoring usage, errors, and feedback ' +
+          'round it out. The palettes and contrast variants are tested for WCAG AA, motion ' +
+          'respects reduced-motion, and the interface works by keyboard.',
         outcome:
           'Live at www.hashout.dev, with work still in progress. Built solo with React 19, ' +
           'TypeScript (strict), Vite, Tailwind CSS v4, Framer Motion, React Router, Zustand, Zod, ' +
-          'Supabase (Postgres, Auth, Row Level Security), and a Hono API proxy, deployed on ' +
-          'Vercel, with Vitest and Playwright tests.',
+          'Supabase (Postgres, Auth, Row Level Security), a Hono API proxy, and MapLibre GL maps, ' +
+          'deployed on Vercel, with Vitest and Playwright tests.',
       },
     ],
   },

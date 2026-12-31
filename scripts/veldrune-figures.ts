@@ -24,7 +24,7 @@ import type { VeldruneFigures } from '../src/content/figures.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'src/content/veldrune-figures.json');
-const MIRROR = 'https://github.com/The-Dragon-s-Hoard/veldrune.git';
+const MIRROR = 'https://github.com/The-Dragons-Hoard/veldrune.git';
 
 const git = (dir: string, ...args: string[]) =>
   execFileSync('git', ['-C', dir, ...args], {

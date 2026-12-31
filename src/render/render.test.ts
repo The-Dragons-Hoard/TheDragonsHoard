@@ -281,7 +281,7 @@ describe('résumé page', () => {
       profile.person.location,
       profile.person.email,
       'thedragonshoard.dev',
-      'github.com/The-Dragon-s-Hoard',
+      'github.com/The-Dragons-Hoard',
       'linkedin.com/in/theunprofessionalprofessional',
     ]);
   });

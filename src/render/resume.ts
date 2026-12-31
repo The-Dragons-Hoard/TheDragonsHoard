@@ -11,7 +11,7 @@ export const RESUME_PDF_PATH = '/resume.pdf';
 
 const HOME = '/';
 
-/** "github.com/The-Dragon-s-Hoard": a link's own address, readable on paper. */
+/** "github.com/The-Dragons-Hoard": a link's own address, readable on paper. */
 function bare(href: string): string {
   return href.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 }

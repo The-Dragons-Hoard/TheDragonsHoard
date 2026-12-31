@@ -1,5 +1,7 @@
 # Checks the site on every pull request to main, and on every push to main checks it again,
 # then publishes it to GitHub Pages. Pull requests (Dependabot's included) never publish.
+# On pushes to main and the weekly schedule, refreshed Veldrune figures and the link preview
+# are committed back to main when they change.
 # One-time setup: repository Settings → Pages → Source: GitHub Actions.
 name: Deploy
 
@@ -13,7 +15,7 @@ on:
     - cron: '0 6 * * 1'
   workflow_dispatch:
 
-# Read-only by default; only the deploy job below may publish.
+# Read-only by default; only the deploy and refresh-figures jobs may write.
 permissions:
   contents: read
 
@@ -36,9 +38,16 @@ jobs:
       - run: npm run format:check
       - run: npm run lint
       - run: npm test
-      # Playwright's Chromium prints the résumé PDF during the build (scripts/resume-pdf.ts)
-      # and runs the browser checks below.
+      # Playwright's Chromium prints the résumé PDF during the build (scripts/resume-pdf.ts),
+      # renders the link preview below, and runs the browser checks.
       - run: npx playwright install --with-deps chromium
+      # Refresh the measured figures from the public GitHub mirror, then redraw the link
+      # preview so its commit and test counts follow. Pull requests skip this.
+      - name: Refresh measured figures and link preview
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          node scripts/veldrune-figures.ts
+          npm run og
       - run: npm run build
       # One preview server of the finished build for both browser checks.
       - name: Start the preview server
@@ -61,6 +70,51 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+      # Hand the refreshed files to the commit job below.
+      - name: Collect refreshed figures and link preview
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p refreshed
+          cp src/content/veldrune-figures.json refreshed/veldrune-figures.json
+          cp public/og-image.png refreshed/og-image.png
+      - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v7
+        with:
+          name: refreshed-figures
+          path: refreshed/
+          retention-days: 7
+
+  # Commits the measured figures and link preview back to main when they change. The push uses
+  # GITHUB_TOKEN, so it does not start another workflow run.
+  refresh-figures:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/download-artifact@v7
+        with:
+          name: refreshed-figures
+          path: refreshed
+      - name: Commit refreshed figures and link preview
+        run: |
+          cp refreshed/veldrune-figures.json src/content/veldrune-figures.json
+          cp refreshed/og-image.png public/og-image.png
+          rm -rf refreshed
+          if git diff --quiet -- src/content/veldrune-figures.json public/og-image.png; then
+            echo "Figures and link preview are unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/content/veldrune-figures.json public/og-image.png
+          git commit -m "Refresh Veldrune figures from GitHub"
+          git pull --rebase origin main
+          git push
 
   deploy:
     needs: build
