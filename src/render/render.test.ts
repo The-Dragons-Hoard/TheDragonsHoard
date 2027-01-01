@@ -218,6 +218,20 @@ describe('case-study screenshots', () => {
     );
     expect(viewer?.querySelectorAll('[data-viewer-step]')).toHaveLength(2);
   });
+
+  it('gives each case study with screens its own intro and gallery', () => {
+    for (const project of caseStudyProjects(profile)) {
+      const intro = project.caseStudy?.galleryIntro;
+      if (!intro) continue;
+      const page = parse(renderCaseStudyBody(profile, project, prod).value);
+      const rendered = page
+        .querySelector('#screens .section__intro')
+        ?.textContent?.replace(/\s+/g, ' ')
+        .trim();
+      expect(rendered).toBe(intro);
+      expect(page.querySelectorAll('#screens .shot')).toHaveLength(project.gallery?.length ?? 0);
+    }
+  });
 });
 
 describe('404 page', () => {

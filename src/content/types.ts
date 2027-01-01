@@ -53,6 +53,8 @@ export interface CaseStudy {
   description: string;
   /** Figures shown in a strip near the top of the page. Lower bounds should set atLeast. */
   figures: Stat[];
+  /** Intro above the screenshots on the case-study page. */
+  galleryIntro?: string;
 }
 
 export interface Project {

@@ -202,6 +202,9 @@ export const profile: Profile = {
           description:
             'How Philip R. McDavid-Hodder designed, built, tested, and shipped Veldrune, a ' +
             'household command center, solo: React, TypeScript, Supabase, and PostgreSQL.',
+          galleryIntro:
+            'Captured from Veldrune’s sample-data mode, so no real household’s data appears. ' +
+            'Select a screen to see it full size.',
           figures: [
             {
               key: 'commits',
@@ -359,12 +362,118 @@ export const profile: Profile = {
           description:
             'HashOut is a free, installable web app for group decisions, trivia, games, and ' +
             'event nights, built solo with React, TypeScript, and Supabase.',
+          galleryIntro:
+            'Captured from HashOut’s local fixture build with two-player sessions, so no real ' +
+            'player or room data appears. Select a screen to see it full size.',
           figures: [
             { key: 'playStyles', label: 'Play styles', value: 10 },
             { key: 'eventPresets', label: 'Event presets', value: 5 },
             { key: 'playersPerEvent', label: 'Players per event', value: 2000 },
           ],
         },
+        // Captured from a local fixture build with two players (HashOut images/screenshots).
+        gallery: [
+          {
+            src: '/work/hashout-home-960.webp',
+            srcset: {
+              640: '/work/hashout-home-640.webp',
+              960: '/work/hashout-home-960.webp',
+              1440: '/work/hashout-home-1440.webp',
+            },
+            alt: 'HashOut’s home page on desktop: a dark green panel asking “Make a decision or host an event night?” beside buttons to start a HashOut, host an event night, join with a code, or join an event.',
+            caption: 'Home: start a decision, host an event night, or join with a code.',
+            width: 1440,
+            height: 900,
+          },
+          {
+            src: '/work/hashout-start-960.webp',
+            srcset: {
+              640: '/work/hashout-start-640.webp',
+              960: '/work/hashout-start-960.webp',
+              1440: '/work/hashout-start-1440.webp',
+            },
+            alt: 'HashOut’s Start a HashOut page: two choices, Make a decision and Play games, each with a short description and an arrow.',
+            caption: 'Start a HashOut: choose a group decision or play games.',
+            width: 1440,
+            height: 900,
+          },
+          {
+            src: '/work/hashout-play-960.webp',
+            srcset: {
+              640: '/work/hashout-play-640.webp',
+              960: '/work/hashout-play-960.webp',
+              1440: '/work/hashout-play-1440.webp',
+            },
+            alt: 'HashOut’s Play page: links for free games, party, word and trivia games, and the style library, above a searchable list of free browser games including Chop Drop, Brick Jam, and Fruit Slicer.',
+            caption:
+              'Play: free browser games, trivia, word and party games, and the style library.',
+            width: 1440,
+            height: 900,
+          },
+          {
+            src: '/work/hashout-event-setup-960.webp',
+            srcset: {
+              640: '/work/hashout-event-setup-640.webp',
+              960: '/work/hashout-event-setup-960.webp',
+              1440: '/work/hashout-event-setup-1440.webp',
+            },
+            alt: 'HashOut’s Host an event night page: details for a Friday game night with six players and host Ana, beside an agenda that lists Where to eat and Trivia with their styles and settings.',
+            caption:
+              'Host an event night: set the group, pick a preset, and order games on an agenda.',
+            width: 1440,
+            height: 900,
+          },
+          {
+            src: '/work/hashout-lobby-960.webp',
+            srcset: {
+              640: '/work/hashout-lobby-640.webp',
+              960: '/work/hashout-lobby-960.webp',
+              1440: '/work/hashout-lobby-1440.webp',
+            },
+            alt: 'HashOut’s Lobby: a five-letter code EQGCX to share, two players waiting, and a choice of how to decide: swipe then bracket, veto, ranked, approval, or spin.',
+            caption: 'Lobby: share the code, pick a play style, and start swiping.',
+            width: 1440,
+            height: 900,
+          },
+          {
+            src: '/work/hashout-swipe-960.webp',
+            srcset: {
+              640: '/work/hashout-swipe-640.webp',
+              960: '/work/hashout-swipe-960.webp',
+              1440: '/work/hashout-swipe-1440.webp',
+            },
+            alt: 'HashOut’s Swipe screen for “Where should we eat?”: a Starbucks card with a coffee shop logo, distance, and walk time, above Pass, Accept, Undo, and Ask again later buttons.',
+            caption:
+              'Swipe: accept or pass places one card at a time, with undo and a like streak.',
+            width: 1440,
+            height: 900,
+          },
+          {
+            src: '/work/hashout-reveal-960.webp',
+            srcset: {
+              640: '/work/hashout-reveal-640.webp',
+              960: '/work/hashout-reveal-960.webp',
+              1440: '/work/hashout-reveal-1440.webp',
+            },
+            alt: 'HashOut’s Reveal screen: “10 of 20 places got a yes from everyone,” an agreement combo counter, and cards for Starbucks, Bonchon Chicken, Hakata TonTon, and Subway.',
+            caption:
+              'Reveal: the places everyone accepted, with the agreement combo and the bracket next.',
+            width: 1440,
+            height: 900,
+          },
+          {
+            src: '/work/hashout-champion-960.webp',
+            srcset: {
+              640: '/work/hashout-champion-640.webp',
+              960: '/work/hashout-champion-960.webp',
+              1440: '/work/hashout-champion-1440.webp',
+            },
+            alt: 'HashOut’s champion pick screen: confetti around the Starbucks card, a Champion badge, and buttons to rematch, get directions, save to history, show the map, or ask again later.',
+            caption: 'Champion: the winning pick, why it won, and ways to act on it.',
+            width: 1440,
+            height: 900,
+          },
+        ],
         problem:
           'Groups of any size, from two people to a full crowd, often have to agree where to eat ' +
           'or what to do, then find a game or something to do together. Those conversations split ' +

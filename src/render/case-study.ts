@@ -75,6 +75,9 @@ export function renderCaseStudyBody(p: Profile, project: Project, opts: RenderOp
   ).filter(([, , value]) => present(value, opts));
   const img = project.image;
   const hasScreens = (project.gallery?.length ?? 0) > 0;
+  const screensIntro =
+    project.caseStudy?.galleryIntro ??
+    `Captured from ${project.title}. Select a screen to see it full size.`;
 
   return html`
     ${renderHeader(p, HOME)}
@@ -175,10 +178,7 @@ export function renderCaseStudyBody(p: Profile, project: Project, opts: RenderOp
               <div class="container cs-screens__inner">
                 <header class="section__head reveal">
                   <h2 class="section__title" id="screens-title">Screens</h2>
-                  <p class="section__intro">
-                    Captured from ${project.title}’s sample-data mode, so no real household’s
-                    data appears. Select a screen to see it full size.
-                  </p>
+                  <p class="section__intro">${screensIntro}</p>
                 </header>
                 ${projectGallery(project, 'page')}
               </div>
