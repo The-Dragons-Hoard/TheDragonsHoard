@@ -8,7 +8,7 @@ export interface RenderOptions {
   year: number;
 }
 
-export function todoMarker(note: string): SafeHtml {
+function todoMarker(note: string): SafeHtml {
   return html`<span class="todo" title="Fill this in src/content/profile.ts">TODO: ${note}</span>`;
 }
 

@@ -22,7 +22,7 @@ interface Route {
 }
 
 /** Where a lost visitor most likely meant to go: the pages the site actually has. */
-export function notFoundRoutes(p: Profile): Route[] {
+function notFoundRoutes(p: Profile): Route[] {
   return [
     { href: HOME, title: 'Home', note: 'Who I am, what I build, and how I work.' },
     ...caseStudyProjects(p).map((project) => ({

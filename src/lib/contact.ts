@@ -13,8 +13,8 @@ export type ContactField = 'name' | 'email' | 'message';
 export type ContactErrors = Partial<Record<ContactField, string>>;
 
 export const MESSAGE_MIN = 20;
-export const MESSAGE_MAX = 4000;
-export const NAME_MAX = 120;
+const MESSAGE_MAX = 4000;
+const NAME_MAX = 120;
 
 export function validateContact(fields: ContactFields): ContactErrors {
   const errors: ContactErrors = {};

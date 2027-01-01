@@ -11,7 +11,7 @@ import { EMBLEM_ORDER, emblem, STEP_EMBLEM_ORDER } from './emblems.ts';
 import { icons } from './icons.ts';
 import { maybe, present, type RenderOptions } from './options.ts';
 
-export const NAV_ITEMS = [
+const NAV_ITEMS = [
   { id: 'work', label: 'Work' },
   { id: 'capabilities', label: 'Capabilities' },
   { id: 'approach', label: 'Approach' },
@@ -44,7 +44,7 @@ export function srcsetOf(img: ResponsiveImage, widths?: number[]): string {
     .join(', ');
 }
 
-export function srcFor(img: ResponsiveImage, width: number): string {
+function srcFor(img: ResponsiveImage, width: number): string {
   return img.srcset[width] ?? img.src;
 }
 
@@ -211,7 +211,7 @@ ${lines.map(
   </div>`;
 }
 
-export function renderHero(p: Profile): SafeHtml {
+function renderHero(p: Profile): SafeHtml {
   const { hero, person } = p;
   const first = hero.builds[0] ?? '';
   return html`
@@ -265,7 +265,7 @@ export function renderHero(p: Profile): SafeHtml {
 
 // ─── Credibility ───────────────────────────────────────────────────────────
 
-export function renderCredibility(p: Profile, opts: RenderOptions): SafeHtml {
+function renderCredibility(p: Profile, opts: RenderOptions): SafeHtml {
   const c = p.credibility;
   const links = p.person.links;
   return html`
@@ -566,7 +566,7 @@ export function projectViewer(project: Project): SafeHtml | '' {
   </dialog>`;
 }
 
-export function renderProjectDialog(project: Project, opts: RenderOptions): SafeHtml {
+function renderProjectDialog(project: Project, opts: RenderOptions): SafeHtml {
   const id = `project-${project.id}`;
   const parts = [
     ['Problem', project.problem],
@@ -669,7 +669,7 @@ export function renderProjectDialog(project: Project, opts: RenderOptions): Safe
   `;
 }
 
-export function renderWork(p: Profile, opts: RenderOptions): SafeHtml {
+function renderWork(p: Profile, opts: RenderOptions): SafeHtml {
   return html`
     <section class="section" id="work" aria-labelledby="work-title" tabindex="-1">
       <div class="circuit-field" aria-hidden="true"></div>
@@ -708,7 +708,7 @@ export function renderWork(p: Profile, opts: RenderOptions): SafeHtml {
  * the cards (features/board.ts draws it) and, as on the Approach pipeline, a current runs
  * along it on scroll and powers each card as it arrives.
  */
-export function renderCapabilities(p: Profile): SafeHtml {
+function renderCapabilities(p: Profile): SafeHtml {
   const items = p.capabilities.items;
   // Wide cards: first and last of each group of four, and a lone last card spans the row.
   const shape = (i: number) => {
@@ -759,7 +759,7 @@ export function renderCapabilities(p: Profile): SafeHtml {
  * Without JS every step is lit. A dragon perches on every card, on its outer corner, away
  * from the bus.
  */
-export function renderApproach(p: Profile): SafeHtml {
+function renderApproach(p: Profile): SafeHtml {
   const steps = p.approach.steps;
   return html`
     <section class="section" id="approach" aria-labelledby="approach-title" tabindex="-1">
@@ -809,7 +809,7 @@ export function renderApproach(p: Profile): SafeHtml {
 
 // ─── Contact ───────────────────────────────────────────────────────────────
 
-export function renderContact(p: Profile): SafeHtml {
+function renderContact(p: Profile): SafeHtml {
   const { contact, person } = p;
   return html`
     <section
@@ -1020,7 +1020,7 @@ function coin(mark: SafeHtml, modifier: string): SafeHtml {
  * It never takes clicks, and CSS clears it on its own if script never runs
  * (styles/loader.css). It shares the header logo's image files, so nothing extra loads.
  */
-export function renderLoader(p: Profile): SafeHtml {
+function renderLoader(p: Profile): SafeHtml {
   const logo = html`<img
     class="coin__logo"
     src="${srcFor(p.brand.logo, 256)}"

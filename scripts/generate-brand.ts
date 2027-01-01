@@ -13,7 +13,7 @@ import { chromium } from '@playwright/test';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-export const LOGO_WIDTHS = [96, 192, 256, 480, 720, 1040] as const;
+const LOGO_WIDTHS = [96, 192, 256, 480, 720, 1040] as const;
 
 const root = (path: string) => fileURLToPath(new URL(`../${path}`, import.meta.url));
 const dataUrl = (path: string, mime: string) =>

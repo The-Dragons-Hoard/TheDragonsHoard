@@ -85,12 +85,12 @@ export function renderHead(p: Profile): SafeHtml {
 }
 
 /** Canonical URL of a project's case-study page. */
-export function caseStudyUrl(p: Profile, project: Project): string {
+function caseStudyUrl(p: Profile, project: Project): string {
   return absoluteUrl(p, `/work/${project.id}/`);
 }
 
 /** schema.org breadcrumbs for a case-study page: Home › Work › the project. */
-export function caseStudyJsonLd(p: Profile, project: Project): Record<string, unknown> {
+function caseStudyJsonLd(p: Profile, project: Project): Record<string, unknown> {
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
