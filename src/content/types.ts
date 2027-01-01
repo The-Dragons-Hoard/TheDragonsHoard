@@ -6,7 +6,7 @@
  * from production builds, so a visitor never sees a placeholder.
  */
 
-export interface Todo {
+interface Todo {
   readonly kind: 'todo';
   readonly note: string;
 }
@@ -40,15 +40,15 @@ export interface ResponsiveImage {
   height: number;
 }
 
-export type ProjectImage = ResponsiveImage;
+type ProjectImage = ResponsiveImage;
 
 /** A screenshot in a case study. Portrait images (height > width) lay out as phone screens. */
-export interface GalleryImage extends ResponsiveImage {
+interface GalleryImage extends ResponsiveImage {
   /** One short line shown under the screenshot. */
   caption: string;
 }
 
-export interface CaseStudy {
+interface CaseStudy {
   /** Meta description for the page (search results and link previews), at most 170 characters. */
   description: string;
   /** Figures shown in a strip near the top of the page. Lower bounds should set atLeast. */
@@ -106,14 +106,14 @@ export interface Stat {
   unit?: string;
 }
 
-export interface Capability {
+interface Capability {
   title: string;
   body: string;
   /** Decorative; cards without one take the next in a fixed order. */
   emblem?: Emblem;
 }
 
-export interface ApproachStep {
+interface ApproachStep {
   title: string;
   body: string;
   /** Decorative; steps without one take the next in a fixed order. */

@@ -1,12 +1,12 @@
 import { isTodo, type Profile, type ResponsiveImage, type Stat } from './types.ts';
 
-export interface TodoEntry {
+interface TodoEntry {
   /** Dotted path into the profile, e.g. `work.projects[1].role`. */
   path: string;
   note: string;
 }
 
-export interface LoadedProfile {
+interface LoadedProfile {
   profile: Profile;
   todos: TodoEntry[];
 }

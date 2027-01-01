@@ -1,6 +1,6 @@
 /** Pure geometry helpers for pointer-driven effects. No DOM access. */
 
-export interface Box {
+interface Box {
   left: number;
   top: number;
   width: number;

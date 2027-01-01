@@ -5,9 +5,9 @@
  * Thresholds are the official Core Web Vitals ones: good / needs improvement / poor.
  * Buckets are used instead of raw numbers so the counter only ever sees a few fixed paths.
  */
-export type Rating = 'good' | 'needs-improvement' | 'poor';
+type Rating = 'good' | 'needs-improvement' | 'poor';
 
-export interface Vitals {
+interface Vitals {
   /** Largest Contentful Paint in milliseconds; omitted when the browser does not report it. */
   lcpMs?: number | undefined;
   /** Cumulative Layout Shift, unitless. */
@@ -16,7 +16,7 @@ export interface Vitals {
   inpMs?: number | undefined;
 }
 
-export interface VitalsEvent {
+interface VitalsEvent {
   path: string;
   title: string;
 }

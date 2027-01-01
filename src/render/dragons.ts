@@ -12,7 +12,7 @@ import { raw, type SafeHtml } from '../lib/html.ts';
  * All dragons are decorative (aria-hidden) — they never carry information.
  */
 
-export type Corner = 'left' | 'right';
+type Corner = 'left' | 'right';
 
 /**
  * A dragon perched on a card's top edge, claws hooked over it and tail draped down
